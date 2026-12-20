@@ -37,6 +37,20 @@ export const posters: Record<string, PosterMeta> = {
     blurDataURL:
       'data:image/webp;base64,UklGRo4AAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDQAAADwAgCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwDGfC2OAAD+8ADOZWu85PNYjfXqWlcGIAAA',
   },
+  'jerzy-wears': {
+    slug: 'jerzy-wears',
+    width: 1200,
+    height: 1600,
+    blurDataURL:
+      'data:image/webp;base64,UklGRowAAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDIAAADQAgCdASoQABUAPu1iqk2ppaQiMAgBMB2JZwAAik/AAP7wAp8svKHFc1dnZEEeWL/IAA==',
+  },
+  'sewa-tracker': {
+    slug: 'sewa-tracker',
+    width: 1200,
+    height: 1600,
+    blurDataURL:
+      'data:image/webp;base64,UklGRooAAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDAAAADwAgCdASoQABUAPu1iqU2ppaQiMAgBMB2JaQDImC0kAAD+8B7Khy1sI3ZZybYAAAA=',
+  },
 };
 
 export function getPoster(slug: string): PosterMeta | undefined {

@@ -72,8 +72,8 @@ export const content: SiteContent = {
   sectionCopy: {
     work: {
       label: 'Selected work',
-      title: 'Four builds, from code to capital.',
-      note: 'A live NEPSE signal tool, a FastAPI backend, a Django portfolio and a real-time vision script — each one started with a question worth answering. Scroll sideways.',
+      title: 'Six builds, from code to capital.',
+      note: 'Two live platforms, a NEPSE signal tool, a FastAPI backend, a Django portfolio and a real-time vision script — each one started with a question worth answering. Scroll sideways.',
     },
     stack: {
       label: 'Stack',
@@ -87,6 +87,9 @@ export const content: SiteContent = {
     'Django',
     'FastAPI',
     'PostgreSQL',
+    'React',
+    'Django REST',
+    'PWA',
     'Java',
     'OpenCV',
     'NumPy',
@@ -106,7 +109,7 @@ export const content: SiteContent = {
     {
       title: 'Backend',
       note: 'APIs and data models that behave predictably.',
-      items: ['Django', 'FastAPI', 'JWT Auth', 'PostgreSQL', 'Swagger', 'REST APIs'],
+      items: ['Django', 'Django REST', 'FastAPI', 'JWT Auth', 'PostgreSQL', 'Redis', 'Swagger', 'REST APIs'],
     },
     {
       title: 'Data & ML',
@@ -126,6 +129,30 @@ export const content: SiteContent = {
   ],
 
   experience: [
+    {
+      period: '2026',
+      role: 'Sewa Tracker',
+      org: 'Municipal services platform',
+      location: 'FastAPI · PostgreSQL',
+      summary:
+        'Building a multi-municipality service-delivery and application-tracking platform for Nepali municipalities, with citizen, staff and admin workspaces.',
+      highlights: [
+        'Citizen, staff and admin workflows on a secured FastAPI backend.',
+        'Nepali-first PWA with payments, document verification and certificate generation.',
+      ],
+    },
+    {
+      period: '2026',
+      role: 'Jerzy Wears',
+      org: 'Football jersey store',
+      location: 'React · Django REST',
+      summary:
+        'A full-stack football jersey store with a product catalogue, cart, checkout and WhatsApp ordering.',
+      highlights: [
+        'React 19 + Vite front end backed by a Django REST API.',
+        'PostgreSQL catalogue with JWT-authenticated accounts and order flows.',
+      ],
+    },
     {
       period: '2026',
       role: 'LeetCode DSA Streak',
@@ -356,6 +383,76 @@ export const content: SiteContent = {
         {
           heading: 'The outcome',
           body: 'A fast, dependency-light detector that runs on a laptop webcam. It was my first hands-on computer-vision project and a practical lesson in why choosing the right color representation matters more than tuning thresholds.',
+        },
+      ],
+    },
+    {
+      slug: 'jerzy-wears',
+      index: '05',
+      title: 'Jerzy Wears',
+      tagline: 'Football jersey store with cart, checkout and WhatsApp orders',
+      summary:
+        'A full-stack football jersey store for Nepal: a React storefront over a Django REST API, with a PostgreSQL catalogue, authenticated accounts, cart and checkout.',
+      year: '2026',
+      role: 'Full-stack developer',
+      duration: 'Self-directed',
+      status: 'Live',
+      stack: ['React 19', 'Vite', 'Tailwind CSS', 'Django REST', 'PostgreSQL', 'JWT'],
+      liveUrl: 'https://jerseyweb-rose.vercel.app',
+      poster: '/work/jerzy-wears.png',
+      accent: '#FF6FAE',
+      metrics: [
+        { value: 'Live', label: 'deployed storefront' },
+        { value: 'React + DRF', label: 'front end & API' },
+        { value: 'PostgreSQL', label: 'catalogue & orders' },
+      ],
+      sections: [
+        {
+          heading: 'The problem',
+          body: 'Buying a football jersey in Nepal usually means scrolling social pages and ordering over WhatsApp. There is no clear catalogue, no cart, and no way to know what is actually in stock or what an order will cost.',
+        },
+        {
+          heading: 'The approach',
+          body: 'I split the app into a React 19 + Vite + Tailwind v4 storefront and a Django REST Framework API. PostgreSQL models the teams, products, variants and images; JWT handles accounts; and the front end covers browsing, filters, product pages, cart and checkout, while keeping a WhatsApp path for buyers who prefer it.',
+        },
+        {
+          heading: 'The outcome',
+          body: 'A live storefront with a real catalogue and working cart and checkout flows, backed by an API that can grow into full order and inventory management without rewriting the shop.',
+        },
+      ],
+    },
+    {
+      slug: 'sewa-tracker',
+      index: '06',
+      title: 'Sewa Tracker',
+      tagline: 'Municipal services, applications and certificates in one portal',
+      summary:
+        'A multi-municipality service-delivery platform for Nepali municipalities: citizens apply, upload documents, pay and track requests, while staff and admins run the whole workflow.',
+      year: '2026',
+      role: 'Full-stack developer',
+      duration: 'Multi-phase build',
+      status: 'Live',
+      stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Vanilla JS', 'PWA', 'Docker'],
+      liveUrl: 'https://frontend-eight-liart-73.vercel.app',
+      poster: '/work/sewa-tracker.png',
+      accent: '#56E0B9',
+      metrics: [
+        { value: '3', label: 'citizen, staff & admin' },
+        { value: 'Nepali-first', label: 'UI with EN & Awadhi' },
+        { value: 'End-to-end', label: 'apply → certificate' },
+      ],
+      sections: [
+        {
+          heading: 'The problem',
+          body: 'Municipal services in Nepal still mean paper forms and repeated trips: citizens do not know which documents a service needs or where an application stands, and staff juggle requests without a shared queue or audit trail.',
+        },
+        {
+          heading: 'The approach',
+          body: 'I built a multi-tenant platform around a FastAPI + PostgreSQL + Redis core. The public portal lists services and tracks applications by code; the citizen workspace runs a guided application wizard with document upload, eSewa/Khalti payment and certificate download; staff and admins get ward-scoped queues, form builders, reports and an append-only audit log. The PWA is Nepali-first, with English and Awadhi options and real Bikram Sambat dates.',
+        },
+        {
+          heading: 'The outcome',
+          body: 'A complete service-delivery loop — apply, pay, track, review, issue certificate — deployed for a municipality and designed to onboard more tenants without code changes.',
         },
       ],
     },
