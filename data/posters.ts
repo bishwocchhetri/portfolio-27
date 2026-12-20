@@ -14,21 +14,21 @@ export const posters: Record<string, PosterMeta> = {
     width: 1200,
     height: 1600,
     blurDataURL:
-      'data:image/webp;base64,UklGRowAAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDIAAADQAgCdASoQABUAPu1iqU2ppaQiMAgBMB2JZwAAhAwAAP7v43vol7UDsCRnAY399gAAAA==',
+      'data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAgCdASoQABUAPu1iqU2ppaQiMAgBMB2JZwAAhAwAAP7wJGwHwJ8jjiNWWaSBPt5Gn7ZAAAA=',
   },
   'jerzy-wears': {
     slug: 'jerzy-wears',
     width: 1200,
     height: 1600,
     blurDataURL:
-      'data:image/webp;base64,UklGRowAAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDIAAADQAgCdASoQABUAPu1iqk2ppaQiMAgBMB2JZwAAik/AAP7wAp8svKHFc1dnZEEeWL/IAA==',
+      'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwAAW9W+T2KmesAA/vDDjFoBmuioPPfYJIK2jOxOdu4kk8Xy4D0/m1luHojd5Mb7wUwRiALs8oLSJo9UXYQA',
   },
   'sewa-tracker': {
     slug: 'sewa-tracker',
     width: 1200,
     height: 1600,
     blurDataURL:
-      'data:image/webp;base64,UklGRooAAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDAAAADwAgCdASoQABUAPu1iqU2ppaQiMAgBMB2JaQDImC0kAAD+8B7Khy1sI3ZZybYAAAA=',
+      'data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwC7INiDApv8Bp2AAP7ww/de7buCv8N9MEIhd7ggbUvX6icm6TMAgpZcjVoLCsp9t//vQGrD9cjgGrvWy/DviQIjH57PN4K3kWIFitaO+3cAAAA=',
   },
 };
 

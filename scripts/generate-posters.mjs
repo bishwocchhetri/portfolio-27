@@ -1,19 +1,30 @@
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 /**
  * Generates the project posters in /public/work and the blur placeholders used
  * by next/image. Run with `npm run posters` after editing project slugs.
  *
- * Everything is vector geometry — no fonts, no stock art, no network — so the
- * output is deterministic and the files are small.
+ * If a real screenshot of the project exists in /scripts/shots/<slug>.png it is
+ * composed into a framed browser-window cover; otherwise the cover is generated
+ * from vector geometry (no fonts, no stock art, no network), so output stays
+ * deterministic and the files stay small.
  */
 
 const W = 1200;
 const H = 1600;
 const OUT_DIR = path.join(process.cwd(), 'public', 'work');
+const SHOTS_DIR = path.join(process.cwd(), 'scripts', 'shots');
 const DATA_FILE = path.join(process.cwd(), 'data', 'posters.ts');
+
+/** Screenshot window geometry inside the 1200×1600 cover. */
+const WIN = { x: 80, y: 330, w: 1040, bar: 44, pad: 8 };
+const SHOT_W = WIN.w - WIN.pad * 2;
+const SHOT_H = Math.round(SHOT_W / 1.6);
+const SHOT_X = WIN.x + WIN.pad;
+const SHOT_Y = WIN.y + WIN.bar + WIN.pad;
 
 /** Deterministic PRNG so regenerating never produces a different image. */
 function rng(seed) {
@@ -175,24 +186,105 @@ function buildSvg({ accent, motif, seed }) {
 </svg>`;
 }
 
+/**
+ * Cover base for a real screenshot: accent glow, faint grid, soft shadow and a
+ * browser window chrome. The screenshot itself is composited on top at
+ * SHOT_X / SHOT_Y by main().
+ */
+function shotBaseSvg(accent) {
+  let grid = '';
+  for (let x = 60; x < W; x += 80) {
+    grid += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#FFFFFF" stroke-opacity="0.025"/>`;
+  }
+  for (let y = 60; y < H; y += 80) {
+    grid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#FFFFFF" stroke-opacity="0.025"/>`;
+  }
+  const winBottom = WIN.y + WIN.bar + WIN.pad + SHOT_H + WIN.pad;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="44%" r="60%">
+      <stop offset="0%" stop-color="${accent}" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="${accent}" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#08090A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#08090A" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#08090A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#08090A" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="${W}" height="${H}" fill="#0A0B0C"/>
+  <rect width="${W}" height="${H}" fill="url(#glow)"/>
+  ${grid}
+  <ellipse cx="${W / 2}" cy="${WIN.y + 380}" rx="470" ry="340" fill="${accent}" opacity="0.10" filter="url(#soft)"/>
+  <ellipse cx="${W / 2}" cy="${winBottom + 24}" rx="430" ry="34" fill="#000000" opacity="0.6" filter="url(#soft)"/>
+  <rect x="${WIN.x}" y="${WIN.y}" width="${WIN.w}" height="${winBottom - WIN.y}" rx="16" fill="#101114" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <path d="M${WIN.x + 16} ${WIN.y} h${WIN.w - 32} a16 16 0 0 1 16 16 v${WIN.bar - 16} h-${WIN.w} v-${WIN.bar - 16} a16 16 0 0 1 16 -16 z" fill="#17181C"/>
+  <circle cx="${WIN.x + 32}" cy="${WIN.y + 22}" r="5" fill="#FF5F57" opacity="0.8"/>
+  <circle cx="${WIN.x + 52}" cy="${WIN.y + 22}" r="5" fill="#FEBC2E" opacity="0.8"/>
+  <circle cx="${WIN.x + 72}" cy="${WIN.y + 22}" r="5" fill="#28C840" opacity="0.8"/>
+  <rect x="${W / 2 - 220}" y="${WIN.y + 13}" width="440" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.07"/>
+  <circle cx="${W / 2 - 204}" cy="${WIN.y + 22}" r="3" fill="${accent}" opacity="0.8"/>
+  <rect x="${SHOT_X}" y="${SHOT_Y}" width="${SHOT_W}" height="${SHOT_H}" fill="none" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <rect width="${W}" height="${H}" fill="url(#fade)"/>
+  <rect x="40" y="40" width="${W - 80}" height="${H - 80}" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1"/>
+  <rect x="40" y="40" width="64" height="4" fill="${accent}" fill-opacity="0.85"/>
+  <circle cx="${W - 88}" cy="88" r="7" fill="${accent}" fill-opacity="0.85"/>
+  <rect width="${W}" height="${H}" filter="url(#noise)" opacity="0.07"/>
+</svg>`;
+}
+
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
 
   const manifest = [];
 
   for (const poster of posters) {
-    const svg = Buffer.from(buildSvg(poster));
+    const shotPath = path.join(SHOTS_DIR, `${poster.slug}.png`);
+    const hasShot = existsSync(shotPath);
     const file = path.join(OUT_DIR, `${poster.slug}.png`);
 
-    await sharp(svg, { density: 144 })
-      .resize(W, H)
-      .png({ compressionLevel: 9, palette: true, quality: 92 })
+    let cover;
+    if (hasShot) {
+      const base = await sharp(Buffer.from(shotBaseSvg(poster.accent)), { density: 144 })
+        .resize(W, H)
+        .png()
+        .toBuffer();
+      const mask = Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${SHOT_W}" height="${SHOT_H}"><rect width="${SHOT_W}" height="${SHOT_H}" rx="6" fill="#fff"/></svg>`,
+      );
+      const shot = await sharp(shotPath)
+        .resize(SHOT_W, SHOT_H, { fit: 'cover' })
+        .composite([{ input: mask, blend: 'dest-in' }])
+        .png()
+        .toBuffer();
+      cover = await sharp(base)
+        .composite([{ input: shot, left: SHOT_X, top: SHOT_Y }])
+        .png()
+        .toBuffer();
+    } else {
+      cover = await sharp(Buffer.from(buildSvg(poster)), { density: 144 })
+        .resize(W, H)
+        .png()
+        .toBuffer();
+    }
+
+    await sharp(cover)
+      .png(
+        hasShot
+          ? { compressionLevel: 9 }
+          : { compressionLevel: 9, palette: true, quality: 92 },
+      )
       .toFile(file);
 
-    const blur = await sharp(svg, { density: 36 })
-      .resize(16)
-      .webp({ quality: 40 })
-      .toBuffer();
+    const blur = await sharp(cover).resize(16).webp({ quality: 40 }).toBuffer();
 
     manifest.push({
       slug: poster.slug,
@@ -201,7 +293,7 @@ async function main() {
       blurDataURL: `data:image/webp;base64,${blur.toString('base64')}`,
     });
 
-    console.log(`  ✓ public/work/${poster.slug}.png`);
+    console.log(`  ✓ public/work/${poster.slug}.png${hasShot ? ' (screenshot)' : ''}`);
   }
 
   const file = `// AUTO-GENERATED by scripts/generate-posters.mjs — do not edit by hand.

@@ -25,10 +25,10 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
             <Poster
               src={project.poster}
               slug={project.slug}
-              alt={`${project.title} — ${project.tagline}. Generative artwork in ${project.accent}.`}
+              alt={`${project.title} — ${project.tagline}. Interface screenshot.`}
               sizes="(min-width: 1024px) 46vw, 92vw"
               priority={priority}
-              className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+              className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-[1.06]"
             />
 
             {/* Readability scrim at the bottom of the artwork */}
@@ -46,6 +46,12 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
               }}
             />
 
+            {/* Sheen that sweeps across the artwork on hover */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 -left-full w-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[200%]"
+            />
+
             <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">
               {project.index} / {project.year}
             </span>
@@ -61,7 +67,14 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
               <h3 className="display text-4xl leading-[0.9] tracking-[-0.02em] text-white sm:text-5xl">
                 {project.title}
               </h3>
-              <span className="mb-1 shrink-0 rounded-full border border-white/15 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-white/75">
+              <span className="mb-1 flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-white/75">
+                {project.status === 'Live' ? (
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 animate-pulse rounded-full"
+                    style={{ backgroundColor: project.accent }}
+                  />
+                ) : null}
                 {project.status}
               </span>
             </div>

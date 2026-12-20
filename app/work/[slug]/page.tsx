@@ -136,7 +136,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                     <Poster
                       src={project.poster}
                       slug={project.slug}
-                      alt={`${project.title} — ${project.tagline}. Generative key art in ${project.accent}.`}
+                      alt={`${project.title} — ${project.tagline}. Interface screenshot.`}
                       sizes="(min-width: 1024px) 38vw, 92vw"
                       priority
                       className="object-cover"

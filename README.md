@@ -56,7 +56,7 @@ Open <http://localhost:3000>.
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint with zero warnings allowed |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm run posters` | Regenerate the generative project posters in `public/work/` and `data/posters.ts` |
+| `npm run posters` | Regenerate the project covers in `public/work/` and `data/posters.ts` — real screenshots from `scripts/shots/` are framed when present, otherwise generative art |
 | `npm run audit` | `npm audit --omit=dev` |
 
 ---
@@ -139,7 +139,7 @@ All copy lives in **`data/content.ts`**, typed by **`types/content.ts`**:
 
 After changing projects:
 
-1. Add or adjust the matching entry in `scripts/generate-posters.mjs` (`slug`, `accent`, `motif`, `seed`) — or drop your own 4:5 image into `public/work/` and point `poster` at it — then run `npm run posters` (this also refreshes blur placeholders).
+1. Drop a real screenshot at `scripts/shots/<slug>.png` to get a framed browser-window cover, or adjust the matching entry in `scripts/generate-posters.mjs` (`slug`, `accent`, `motif`, `seed`) for generative art — then run `npm run posters` (this also refreshes blur placeholders).
 2. Keep `poster` paths and `accent` colours in sync with `data/content.ts`.
 3. Check `about`, `experience`, `education` and `contact` text still references your real background.
 
