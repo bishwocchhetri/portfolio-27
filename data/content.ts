@@ -72,8 +72,8 @@ export const content: SiteContent = {
   sectionCopy: {
     work: {
       label: 'Selected work',
-      title: 'Six builds, from code to capital.',
-      note: 'Two live platforms, a NEPSE signal tool, a FastAPI backend, a Django portfolio and a real-time vision script — each one started with a question worth answering. Scroll sideways.',
+      title: 'Three live builds, from code to capital.',
+      note: 'A NEPSE signal tool, a football jersey storefront and a municipal services platform — all live, each one started with a question worth answering. Scroll sideways.',
     },
     stack: {
       label: 'Stack',
@@ -155,14 +155,13 @@ export const content: SiteContent = {
     },
     {
       period: '2026',
-      role: 'LeetCode DSA Streak',
-      org: 'Problem solving',
+      role: 'LeetCode Problem Solving',
+      org: 'DSA practice',
       location: 'LeetCode',
-      summary:
-        'Consistent practice across dynamic programming, backtracking and sliding window — building strong interview fundamentals.',
+      summary: 'Solving data-structure and algorithm problems to keep the fundamentals sharp.',
       highlights: [
-        'Dynamic programming, backtracking and sliding-window patterns.',
-        'Regular timed practice with a public LeetCode profile.',
+        'Arrays, strings, dynamic programming, backtracking and sliding window.',
+        'Public LeetCode profile linked in the socials.',
       ],
     },
     {
@@ -175,54 +174,6 @@ export const content: SiteContent = {
       highlights: [
         'Applies technical analysis to an actively managed hydropower portfolio.',
         'Turns chart signals into repeatable entry and exit rules — the idea behind the NEPSE Signal Checker.',
-      ],
-    },
-    {
-      period: '2025',
-      role: 'Full-Stack Backend',
-      org: 'FastAPI roadmap',
-      location: '16-week sprint',
-      summary:
-        'Built a job-ready API with authentication, async PostgreSQL access and interactive Swagger documentation.',
-      highlights: [
-        'REST endpoints with JWT authentication and protected routes.',
-        'Async database access and schema design in PostgreSQL.',
-        'OpenAPI contract documented with Swagger.',
-      ],
-    },
-    {
-      period: '2025',
-      role: 'Django Portfolio',
-      org: 'Personal site',
-      location: 'Shipped',
-      summary:
-        'A full personal site with About, Skills, Projects and Contact sections — designed, built and deployed from scratch.',
-      highlights: [
-        'Django models, views and templates backed by PostgreSQL.',
-        'Responsive layout across phones, tablets and desktops.',
-      ],
-    },
-    {
-      period: '2024',
-      role: 'OpenCV Detection',
-      org: 'Computer vision',
-      location: 'Python',
-      summary:
-        'Real-time yellow-object detection with HSV masking, contour detection and live camera integration.',
-      highlights: [
-        'HSV color-space masking for stable detection under changing light.',
-        'Contour filtering and live bounding boxes over the webcam feed.',
-      ],
-    },
-    {
-      period: '2024',
-      role: 'PostgreSQL Environment',
-      org: 'Database foundations',
-      location: 'Local & HackerRank',
-      summary: 'Local database setup, schema design and hands-on SQL practice on HackerRank.',
-      highlights: [
-        'Schema design and normalization for real projects.',
-        'SQL query practice on HackerRank.',
       ],
     },
   ],
@@ -285,110 +236,8 @@ export const content: SiteContent = {
       ],
     },
     {
-      slug: 'fastapi-backend',
-      index: '02',
-      title: 'FastAPI REST Backend',
-      tagline: 'A production-style API built over a 16-week roadmap',
-      summary:
-        'A job-ready backend covering REST design, JWT authentication, async PostgreSQL access and Swagger documentation — built step by step across a 16-week roadmap.',
-      year: '2025',
-      role: 'Backend developer',
-      duration: '16-week roadmap',
-      status: 'Shipped',
-      stack: ['Python', 'FastAPI', 'JWT', 'PostgreSQL', 'Swagger', 'Async'],
-      poster: '/work/fastapi-backend.png',
-      accent: '#7AD7FF',
-      metrics: [
-        { value: '16', label: 'week roadmap' },
-        { value: 'JWT', label: 'auth on protected routes' },
-        { value: 'OpenAPI', label: 'Swagger docs generated' },
-      ],
-      sections: [
-        {
-          heading: 'The problem',
-          body: 'Tutorial APIs usually stop at CRUD. Real backend work asks harder questions: how do requests prove who they are, how do queries stay non-blocking under load, and how does a front-end developer discover the contract without reading the source?',
-        },
-        {
-          heading: 'The approach',
-          body: 'I followed a 16-week roadmap: REST resource design first, then JWT authentication and protected routes, then async endpoints with PostgreSQL, and finally interactive Swagger docs generated from the schema. Every week ended with a working slice rather than notes.',
-        },
-        {
-          heading: 'The outcome',
-          body: 'A complete, documented API with authentication, async database access and an OpenAPI contract — the backend pattern I now reuse whenever I start a data-heavy project.',
-        },
-      ],
-    },
-    {
-      slug: 'django-portfolio',
-      index: '03',
-      title: 'Django Portfolio',
-      tagline: 'A personal site built from scratch with Django & PostgreSQL',
-      summary:
-        'A responsive personal portfolio with About, Skills, Projects and Contact sections, backed by PostgreSQL — designed, modelled and deployed from scratch as a first full-stack project.',
-      year: '2025',
-      role: 'Designer & developer',
-      duration: 'Self-directed',
-      status: 'Shipped',
-      stack: ['Python', 'Django', 'PostgreSQL', 'HTML', 'CSS'],
-      poster: '/work/django-portfolio.png',
-      accent: '#FF9E6B',
-      metrics: [
-        { value: 'Django', label: 'full-stack framework' },
-        { value: 'PostgreSQL', label: 'relational database' },
-        { value: '4', label: 'site sections shipped' },
-      ],
-      sections: [
-        {
-          heading: 'The problem',
-          body: 'A portfolio should prove that you can build, not just that you can talk about building. I wanted a personal site that was a real full-stack exercise — models, database and dynamic content — rather than a static page edited by hand.',
-        },
-        {
-          heading: 'The approach',
-          body: 'I modelled the content in Django, wired it to PostgreSQL and built the responsive front end with About, Skills, Projects and Contact sections. Every layer — schema, views, templates and deployment — was set up from scratch.',
-        },
-        {
-          heading: 'The outcome',
-          body: 'A responsive portfolio and, more importantly, a working mental model of how a database-backed web app fits together. It is the foundation the later FastAPI and NEPSE projects build on.',
-        },
-      ],
-    },
-    {
-      slug: 'opencv-detection',
-      index: '04',
-      title: 'OpenCV Color Detection',
-      tagline: 'Real-time yellow-object detection from a live camera feed',
-      summary:
-        'A Python and OpenCV script that detects yellow objects in real time using HSV masking and contour detection, drawing live boxes around whatever the camera sees.',
-      year: '2024',
-      role: 'Creator',
-      duration: 'Self-directed',
-      status: 'Shipped',
-      stack: ['Python', 'OpenCV', 'NumPy', 'HSV Masking', 'Contours'],
-      poster: '/work/opencv-detection.png',
-      accent: '#FFD84D',
-      metrics: [
-        { value: 'Real-time', label: 'webcam detection' },
-        { value: 'HSV', label: 'color space for masking' },
-        { value: 'OpenCV', label: 'vision library' },
-      ],
-      sections: [
-        {
-          heading: 'The problem',
-          body: 'Color tracking sounds simple until the lighting changes. Raw RGB values drift with brightness, so thresholds that work in the afternoon quietly fail at night.',
-        },
-        {
-          heading: 'The approach',
-          body: 'Frames are captured from the webcam, converted to HSV where hue is separated from brightness, and masked to isolate yellow. Contours are extracted from the mask and filtered by area, then drawn as live bounding boxes over the feed with OpenCV and NumPy.',
-        },
-        {
-          heading: 'The outcome',
-          body: 'A fast, dependency-light detector that runs on a laptop webcam. It was my first hands-on computer-vision project and a practical lesson in why choosing the right color representation matters more than tuning thresholds.',
-        },
-      ],
-    },
-    {
       slug: 'jerzy-wears',
-      index: '05',
+      index: '02',
       title: 'Jerzy Wears',
       tagline: 'Football jersey store with cart, checkout and WhatsApp orders',
       summary:
@@ -423,7 +272,7 @@ export const content: SiteContent = {
     },
     {
       slug: 'sewa-tracker',
-      index: '06',
+      index: '03',
       title: 'Sewa Tracker',
       tagline: 'Municipal services, applications and certificates in one portal',
       summary:
@@ -460,6 +309,11 @@ export const content: SiteContent = {
 
   about: {
     heading: 'I build where code meets capital.',
+    photo: {
+      src: '/me/portrait.jpg',
+      alt: 'Bishwojit Chhetri standing on a university balcony',
+      caption: 'Bishwojit Chhetri · KTM, Nepal',
+    },
     paragraphs: [
       "I'm a final-year BTech Computer Science student from Nepal, passionate about data science, machine learning and quantitative finance. From self-taught Python to full-stack development and NEPSE market analysis, I combine technical depth with financial curiosity.",
       "I actively invest in hydropower stocks, applying technical analysis and data-driven thinking to entry and exit decisions. Markets are where theory meets evidence — a signal either survives contact with price or it doesn't.",
@@ -476,7 +330,7 @@ export const content: SiteContent = {
       },
       {
         title: 'Ship to learn',
-        body: 'A deployed Django site or a live FastAPI backend teaches more than any tutorial.',
+        body: 'A live NEPSE tool or a deployed storefront teaches more than any tutorial.',
       },
     ],
     experienceHeading: 'Recognition & milestones',

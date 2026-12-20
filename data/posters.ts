@@ -16,27 +16,6 @@ export const posters: Record<string, PosterMeta> = {
     blurDataURL:
       'data:image/webp;base64,UklGRowAAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDIAAADQAgCdASoQABUAPu1iqU2ppaQiMAgBMB2JZwAAhAwAAP7v43vol7UDsCRnAY399gAAAA==',
   },
-  'fastapi-backend': {
-    slug: 'fastapi-backend',
-    width: 1200,
-    height: 1600,
-    blurDataURL:
-      'data:image/webp;base64,UklGRogAAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IC4AAADwAgCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQDImC2OAAD+8B7Khy2ZfqZPQbgA',
-  },
-  'django-portfolio': {
-    slug: 'django-portfolio',
-    width: 1200,
-    height: 1600,
-    blurDataURL:
-      'data:image/webp;base64,UklGRo4AAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDQAAADwAgCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwDE2C2OAAD+7+N7F6z7pYAXdFzAOTgKAAAA',
-  },
-  'opencv-detection': {
-    slug: 'opencv-detection',
-    width: 1200,
-    height: 1600,
-    blurDataURL:
-      'data:image/webp;base64,UklGRo4AAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSDQAAAABuQpE9D/AKJKkMDuLD/zbAiP8MnVREDEBE3Bu8f1CyFKh8LsqA0z5KoPHBAxqDGZRqKlyVlA4IDQAAADwAgCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwDGfC2OAAD+8ADOZWu85PNYjfXqWlcGIAAA',
-  },
   'jerzy-wears': {
     slug: 'jerzy-wears',
     width: 1200,

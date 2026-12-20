@@ -140,9 +140,6 @@ const motifs = { rings, waveform, graph, tiles, chevrons };
 // Keep slugs and accents in sync with `projects` in data/content.ts.
 const posters = [
   { slug: 'nepse-signal', accent: '#C8FF3D', motif: 'waveform', seed: 7 },
-  { slug: 'fastapi-backend', accent: '#7AD7FF', motif: 'chevrons', seed: 23 },
-  { slug: 'django-portfolio', accent: '#FF9E6B', motif: 'tiles', seed: 41 },
-  { slug: 'opencv-detection', accent: '#FFD84D', motif: 'rings', seed: 89 },
   { slug: 'jerzy-wears', accent: '#FF6FAE', motif: 'tiles', seed: 113 },
   { slug: 'sewa-tracker', accent: '#56E0B9', motif: 'graph', seed: 57 },
 ];

@@ -19,6 +19,7 @@ export default function HomePage() {
       <Skills skills={content.skills} marquee={content.marquee} copy={content.sectionCopy.stack} />
       <About
         heading={content.about.heading}
+        photo={content.about.photo}
         paragraphs={content.about.paragraphs}
         principles={content.about.principles}
         experienceHeading={content.about.experienceHeading}

@@ -115,6 +115,12 @@ export type SiteContent = {
   projects: Project[];
   about: {
     heading: string;
+    /** Portrait shown in the About column. File lives in /public. */
+    photo: {
+      src: string;
+      alt: string;
+      caption: string;
+    };
     /** Each string becomes a paragraph with a per-word reveal. */
     paragraphs: string[];
     principles: { title: string; body: string }[];

@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
 import { SplitText } from '@/components/ui/SplitText';
 import type { EducationEntry, ExperienceEntry, SiteContent } from '@/types/content';
 
 type AboutProps = {
   heading: string;
+  photo: SiteContent['about']['photo'];
   paragraphs: string[];
   principles: SiteContent['about']['principles'];
   experienceHeading: string;
@@ -14,6 +16,7 @@ type AboutProps = {
 
 export function About({
   heading,
+  photo,
   paragraphs,
   principles,
   experienceHeading,
@@ -37,6 +40,26 @@ export function About({
               <h2 className="display mt-6 text-4xl leading-[0.98] tracking-[-0.025em] text-balance md:text-5xl xl:text-6xl">
                 <SplitText text={heading} />
               </h2>
+
+              <figure className="mt-8">
+                <div className="relative aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-lg border border-line bg-surface">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 220px, 60vw"
+                    className="object-cover object-[50%_22%]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent"
+                  />
+                </div>
+                <figcaption className="mt-3 flex items-center gap-3 font-mono text-2xs uppercase tracking-[0.18em] text-muted">
+                  <span aria-hidden="true" className="h-px w-6 bg-accent" />
+                  {photo.caption}
+                </figcaption>
+              </figure>
 
               <div className="mt-8 flex flex-col gap-5">
                 {paragraphs.map((paragraph, index) => (
