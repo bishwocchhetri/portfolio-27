@@ -361,7 +361,7 @@ export const content: SiteContent = {
       title: 'RAG Document Q&A',
       tagline: 'Grounded answers with citations from your own documents',
       summary:
-        'A retrieval-augmented generation system: upload PDF, TXT and DOCX files, ask questions, and get answers built only from those documents — hybrid search, cross-encoder reranking and page-level citations.',
+        'A retrieval-augmented generation system: upload PDF, TXT and DOCX files, ask questions, and get answers built only from those documents — hybrid search, cross-encoder reranking and page-level citations. Built as my 7th semester final project.',
       year: '2026',
       role: 'ML & backend developer',
       duration: '7th semester final project',
@@ -372,11 +372,15 @@ export const content: SiteContent = {
       poster: '/work/rag-document-qa.png',
       accent: '#FFB454',
       metrics: [
+        { value: '7th sem', label: 'final project' },
         { value: 'Hybrid', label: 'vector + BM25 search' },
         { value: 'Cited', label: 'answers with sources' },
-        { value: 'Live', label: 'Docker on Render' },
       ],
       sections: [
+        {
+          heading: 'The brief',
+          body: 'My 7th semester final project for the B.Tech CSE programme at Maharishi Markandeshwar University: build and present a complete applied-AI system, not just a model in a notebook. I chose a retrieval-augmented document assistant because it forces every stage of the pipeline — ingestion, embeddings, retrieval, ranking and generation — to work together, and gives the result something most demos lack: an evaluation and a live deployment.',
+        },
         {
           heading: 'The problem',
           body: 'Course notes, reports and reference books are long, dense and spread across PDFs, text files and DOCX documents. Keyword search finds words, not answers, and a plain chatbot happily makes things up when the document does not say.',
@@ -387,7 +391,7 @@ export const content: SiteContent = {
         },
         {
           heading: 'The outcome',
-          body: 'My 7th semester final project: a deployed document assistant where every answer is traceable to a page of the source file, with a RAGAS evaluation harness (faithfulness, answer relevancy, context precision) keeping retrieval and generation honest as the pipeline changes.',
+          body: 'A deployed document assistant where every answer is traceable to a page of the source file, with a RAGAS evaluation harness (faithfulness, answer relevancy, context precision) keeping retrieval and generation honest as the pipeline changes. It is the project that carried me from “it runs” to “it can be measured.”',
         },
       ],
     },
