@@ -143,7 +143,7 @@ After changing projects:
 2. Keep `poster` paths and `accent` colours in sync with `data/content.ts`.
 3. Check `about`, `experience`, `education` and `contact` text still references your real background.
 
-> **Note:** `email` is currently `bishowmc@email.com` (taken from the previous portfolio). Replace it with your real address and update the same value wherever you use it.
+> **Note:** `email` in `data/content.ts` is the address shown on the site and used by the contact form. Change it there if it ever moves.
 
 Design tokens (colors, accent, fonts, spacing) are defined in `app/globals.css` under `@theme` and `:root` / `.dark`. Fonts: Instrument Serif is loaded locally from `app/fonts/`; Geist Sans/Mono come from the `geist` package.
 

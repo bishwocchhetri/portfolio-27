@@ -20,7 +20,7 @@ export const content: SiteContent = {
   cityCode: 'KTM',
   countryCode: 'NP',
   timeZone: 'Asia/Kathmandu',
-  email: 'bishowmc@email.com',
+  email: 'bishowmc@gmail.com',
   availability: 'Available for opportunities',
 
   nav: [
@@ -72,8 +72,8 @@ export const content: SiteContent = {
   sectionCopy: {
     work: {
       label: 'Selected work',
-      title: 'Three live builds, from code to capital.',
-      note: 'A NEPSE signal tool, a football jersey storefront and a municipal services platform — all live, each one started with a question worth answering. Scroll sideways.',
+      title: 'Four live builds, from code to consistency.',
+      note: 'A NEPSE signal tool, a football jersey storefront, a municipal services platform and a personal progress OS — all live, each one started with a question worth answering. Scroll sideways.',
     },
     stack: {
       label: 'Stack',
@@ -129,6 +129,18 @@ export const content: SiteContent = {
   ],
 
   experience: [
+    {
+      period: '2026',
+      role: 'Progress Tracker',
+      org: 'Personal progress OS',
+      location: 'FastAPI · React 19 · PostgreSQL',
+      summary:
+        'Designed and deployed a personal operating system for goals, study sessions, learning tracks, projects, achievements and finances.',
+      highlights: [
+        'Live Pomodoro focus timer that logs focused minutes straight into study records and analytics.',
+        'One Docker image on Render: FastAPI serves the built React 19 single-page app from the same origin.',
+      ],
+    },
     {
       period: '2026',
       role: 'Sewa Tracker',
@@ -302,6 +314,42 @@ export const content: SiteContent = {
         {
           heading: 'The outcome',
           body: 'A complete service-delivery loop — apply, pay, track, review, issue certificate — deployed for a municipality and designed to onboard more tenants without code changes.',
+        },
+      ],
+    },
+    {
+      slug: 'progress-tracker',
+      index: '04',
+      title: 'Progress Tracker',
+      tagline: 'A personal progress OS for study, goals and consistency',
+      summary:
+        'A full-stack personal operating system that tracks study sessions, goals, learning tracks, projects, achievements and finances — with a live Pomodoro focus timer, streaks and analytics built from real records.',
+      year: '2026',
+      role: 'Full-stack developer',
+      duration: 'Self-directed',
+      status: 'Live',
+      stack: ['FastAPI', 'PostgreSQL', 'React 19', 'TypeScript', 'Tailwind CSS', 'Docker', 'Render'],
+      liveUrl: 'https://progress-tracker-lnos.onrender.com',
+      repoUrl: 'https://github.com/bishwocchhetri/progress_tracker',
+      poster: '/work/progress-tracker.png',
+      accent: '#7C8CFF',
+      metrics: [
+        { value: 'Live', label: 'Docker on Render' },
+        { value: '25 / 50 / 5', label: 'focus timer modes' },
+        { value: 'Full-stack', label: 'FastAPI + React 19' },
+      ],
+      sections: [
+        {
+          heading: 'The problem',
+          body: 'Goals and study plans usually live in scattered notes and apps that track nothing. It is hard to tell whether weekly targets, learning tracks and daily study hours are actually moving — or whether the plan is just wishful thinking.',
+        },
+        {
+          heading: 'The approach',
+          body: 'I built a single FastAPI + PostgreSQL backend that rolls goals up from yearly to monthly, weekly and daily, alongside learning tracks, assessments, projects, achievements and INR finance. The React 19 front end adds a live Pomodoro focus timer (25 / 50 / 5 minute modes) that logs straight into study sessions, a 14-day study pulse, animated streak and achievement stats, and a glassy, fully animated workspace. The whole stack ships as one Docker image on Render.',
+        },
+        {
+          heading: 'The outcome',
+          body: 'A deployed personal progress OS where every number comes from saved records — study minutes, streaks, target completion, savings and more — so consistency is measured instead of guessed.',
         },
       ],
     },
