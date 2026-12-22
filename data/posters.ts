@@ -30,6 +30,13 @@ export const posters: Record<string, PosterMeta> = {
     blurDataURL:
       'data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwC7INiDApv8Bp2AAP7ww/de7buCv8N9MEIhd7ggbUvX6icm6TMAgpZcjVoLCsp9t//vQGrD9cjgGrvWy/DviQIjH57PN4K3kWIFitaO+3cAAAA=',
   },
+  'progress-tracker': {
+    slug: 'progress-tracker',
+    width: 1200,
+    height: 1600,
+    blurDataURL:
+      'data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAgCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwDCgDCSYAD+8B7KiHCkec3gsZCBRjB6YAAA',
+  },
 };
 
 export function getPoster(slug: string): PosterMeta | undefined {

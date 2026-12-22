@@ -153,6 +153,7 @@ const posters = [
   { slug: 'nepse-signal', accent: '#C8FF3D', motif: 'waveform', seed: 7 },
   { slug: 'jerzy-wears', accent: '#FF6FAE', motif: 'tiles', seed: 113 },
   { slug: 'sewa-tracker', accent: '#56E0B9', motif: 'graph', seed: 57 },
+  { slug: 'progress-tracker', accent: '#7C8CFF', motif: 'rings', seed: 91 },
 ];
 
 function buildSvg({ accent, motif, seed }) {
