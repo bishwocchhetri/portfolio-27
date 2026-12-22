@@ -72,8 +72,8 @@ export const content: SiteContent = {
   sectionCopy: {
     work: {
       label: 'Selected work',
-      title: 'Four live builds, from code to consistency.',
-      note: 'A NEPSE signal tool, a football jersey storefront, a municipal services platform and a personal progress OS — all live, each one started with a question worth answering. Scroll sideways.',
+      title: 'Five live builds, from code to consistency.',
+      note: 'A NEPSE signal tool, a football jersey storefront, a municipal services platform, a personal progress OS and a RAG document assistant — all live, each one started with a question worth answering. Scroll sideways.',
     },
     stack: {
       label: 'Stack',
@@ -94,6 +94,8 @@ export const content: SiteContent = {
     'OpenCV',
     'NumPy',
     'Machine Learning',
+    'RAG',
+    'LLMs',
     'Data Science',
     'NEPSE',
     'Technical Analysis',
@@ -114,7 +116,7 @@ export const content: SiteContent = {
     {
       title: 'Data & ML',
       note: 'From raw data to models that answer something.',
-      items: ['NumPy', 'OpenCV', 'Data Science', 'ML', 'HSV Masking', 'Contours'],
+      items: ['NumPy', 'OpenCV', 'Data Science', 'ML', 'RAG', 'LLMs', 'Streamlit', 'HSV Masking', 'Contours'],
     },
     {
       title: 'Markets',
@@ -350,6 +352,42 @@ export const content: SiteContent = {
         {
           heading: 'The outcome',
           body: 'A deployed personal progress OS where every number comes from saved records — study minutes, streaks, target completion, savings and more — so consistency is measured instead of guessed.',
+        },
+      ],
+    },
+    {
+      slug: 'rag-document-qa',
+      index: '05',
+      title: 'RAG Document Q&A',
+      tagline: 'Grounded answers with citations from your own documents',
+      summary:
+        'A retrieval-augmented generation system: upload PDF, TXT and DOCX files, ask questions, and get answers built only from those documents — hybrid search, cross-encoder reranking and page-level citations.',
+      year: '2026',
+      role: 'ML & backend developer',
+      duration: '7th semester final project',
+      status: 'Live',
+      stack: ['Python', 'FastAPI', 'Streamlit', 'ChromaDB', 'Sentence-Transformers', 'Groq', 'Docker', 'Render'],
+      liveUrl: 'https://rag-frontend-td68.onrender.com',
+      repoUrl: 'https://github.com/bishwocchhetri/rag-app',
+      poster: '/work/rag-document-qa.png',
+      accent: '#FFB454',
+      metrics: [
+        { value: 'Hybrid', label: 'vector + BM25 search' },
+        { value: 'Cited', label: 'answers with sources' },
+        { value: 'Live', label: 'Docker on Render' },
+      ],
+      sections: [
+        {
+          heading: 'The problem',
+          body: 'Course notes, reports and reference books are long, dense and spread across PDFs, text files and DOCX documents. Keyword search finds words, not answers, and a plain chatbot happily makes things up when the document does not say.',
+        },
+        {
+          heading: 'The approach',
+          body: 'Uploads are cleaned, chunked and embedded into a persistent ChromaDB store. A question runs through hybrid retrieval — dense vector search plus BM25, fused with reciprocal rank fusion — then a cross-encoder reranks the candidates for precision. Only the best passages reach a Groq-hosted LLM instructed to answer from context alone and cite document and page. The Streamlit UI adds uploads, per-document search scope, conversation memory and a sources panel.',
+        },
+        {
+          heading: 'The outcome',
+          body: 'My 7th semester final project: a deployed document assistant where every answer is traceable to a page of the source file, with a RAGAS evaluation harness (faithfulness, answer relevancy, context precision) keeping retrieval and generation honest as the pipeline changes.',
         },
       ],
     },

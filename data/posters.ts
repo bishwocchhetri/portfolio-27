@@ -37,6 +37,13 @@ export const posters: Record<string, PosterMeta> = {
     blurDataURL:
       'data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAgCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwDCgDCSYAD+8B7KiHCkec3gsZCBRjB6YAAA',
   },
+  'rag-document-qa': {
+    slug: 'rag-document-qa',
+    width: 1200,
+    height: 1600,
+    blurDataURL:
+      'data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAAW/GAtyk3g4AA/vDDvMuptDxoKSQ6UnEtznmdhVgBTRGMGffSWe78jbZ/uH2gc1mAgAA=',
+  },
 };
 
 export function getPoster(slug: string): PosterMeta | undefined {
