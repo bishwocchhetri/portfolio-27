@@ -193,10 +193,11 @@ export function Header({ name, monogram, role, cityCode, nav, socials, email, ti
             {resumeUrl ? (
               <Link
                 href={resumeUrl}
-                className="hidden h-10 items-center gap-2 rounded-full border border-line px-4 font-mono text-2xs uppercase tracking-[0.16em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent md:inline-flex"
+                aria-label="Résumé"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-3 font-mono text-2xs uppercase tracking-[0.16em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent md:px-4"
               >
                 <DownloadIcon className="h-4 w-4" />
-                Résumé
+                <span className="hidden md:inline">Résumé</span>
               </Link>
             ) : null}
 
