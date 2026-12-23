@@ -118,6 +118,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               socials={content.socials}
               email={content.email}
               timeZone={content.timeZone}
+              resumeUrl={content.resumeUrl}
             />
           }
           footer={

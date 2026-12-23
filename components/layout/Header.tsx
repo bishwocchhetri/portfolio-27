@@ -16,6 +16,7 @@ import type { NavItem, Social } from '@/types/content';
 import {
   ArrowUpRightIcon,
   CloseIcon,
+  DownloadIcon,
   MenuIcon,
   MoonIcon,
   SunIcon,
@@ -32,6 +33,7 @@ type HeaderProps = {
   socials: Social[];
   email: string;
   timeZone: string;
+  resumeUrl?: string;
 };
 
 const iconButton =
@@ -47,7 +49,7 @@ const menuItem: Variants = {
   show: { y: 0, opacity: 1, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
 };
 
-export function Header({ name, monogram, role, cityCode, nav, socials, email, timeZone }: HeaderProps) {
+export function Header({ name, monogram, role, cityCode, nav, socials, email, timeZone, resumeUrl }: HeaderProps) {
   const { scrollTo } = useSmoothScroll();
   // Home anchors scroll in place; from a project page they navigate home first.
   const onHome = usePathname() === '/';
@@ -188,6 +190,18 @@ export function Header({ name, monogram, role, cityCode, nav, socials, email, ti
               <span className="tabular text-fg">{time ?? '--:--:--'}</span>
             </span>
 
+            {resumeUrl ? (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden h-10 items-center gap-2 rounded-full border border-line px-4 font-mono text-2xs uppercase tracking-[0.16em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent md:inline-flex"
+              >
+                <DownloadIcon className="h-4 w-4" />
+                Résumé
+              </a>
+            ) : null}
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -285,6 +299,17 @@ export function Header({ name, monogram, role, cityCode, nav, socials, email, ti
               >
                 {email}
               </a>
+              {resumeUrl ? (
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-fg transition-colors hover:text-accent"
+                >
+                  <DownloadIcon className="h-4 w-4" />
+                  Résumé
+                </a>
+              ) : null}
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
                 {socials.map((social) => (
                   <li key={social.href}>

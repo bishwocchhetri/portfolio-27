@@ -22,6 +22,7 @@ export const content: SiteContent = {
   timeZone: 'Asia/Kathmandu',
   email: 'bishowmc@gmail.com',
   availability: 'Available for opportunities',
+  resumeUrl: '/resume.pdf',
 
   nav: [
     { label: 'Work', href: '#work', index: '01' },
