@@ -46,13 +46,15 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['framer-motion', 'gsap', '@react-three/drei'],
   },
   async headers() {
+    const base = isProd
+      ? securityHeaders
+      : securityHeaders.filter((h) => h.key !== 'Strict-Transport-Security');
+    // The resume PDF is embedded in an <iframe> on /resume, so it must not
+    // carry X-Frame-Options: DENY (the pages themselves keep it).
+    const pdfHeaders = base.filter((h) => h.key !== 'X-Frame-Options');
     return [
-      {
-        source: '/:path*',
-        headers: isProd
-          ? securityHeaders
-          : securityHeaders.filter((h) => h.key !== 'Strict-Transport-Security'),
-      },
+      { source: '/resume.pdf', headers: pdfHeaders },
+      { source: '/:path((?!resume\\.pdf$).*)', headers: base },
     ];
   },
 };

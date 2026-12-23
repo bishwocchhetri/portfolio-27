@@ -191,15 +191,13 @@ export function Header({ name, monogram, role, cityCode, nav, socials, email, ti
             </span>
 
             {resumeUrl ? (
-              <a
+              <Link
                 href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="hidden h-10 items-center gap-2 rounded-full border border-line px-4 font-mono text-2xs uppercase tracking-[0.16em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent md:inline-flex"
               >
                 <DownloadIcon className="h-4 w-4" />
                 Résumé
-              </a>
+              </Link>
             ) : null}
 
             <button
@@ -300,15 +298,14 @@ export function Header({ name, monogram, role, cityCode, nav, socials, email, ti
                 {email}
               </a>
               {resumeUrl ? (
-                <a
+                <Link
                   href={resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
                   className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-fg transition-colors hover:text-accent"
                 >
                   <DownloadIcon className="h-4 w-4" />
                   Résumé
-                </a>
+                </Link>
               ) : null}
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
                 {socials.map((social) => (

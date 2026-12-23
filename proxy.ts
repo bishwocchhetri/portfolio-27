@@ -29,7 +29,7 @@ export default function proxy(request: NextRequest): NextResponse {
     `img-src 'self' data: blob:`,
     `font-src 'self'`,
     `connect-src 'self' ${TURNSTILE_ORIGIN}${isDev ? ' ws: wss:' : ''}`,
-    `frame-src ${TURNSTILE_ORIGIN}`,
+    `frame-src 'self' ${TURNSTILE_ORIGIN}`,
     `media-src 'self'`,
     `worker-src 'self' blob:`,
     `manifest-src 'self'`,
@@ -55,7 +55,7 @@ export const config = {
       // Pages and route handlers — skip API, Next internals, prefetch requests
       // and static files (images, fonts, icons, robots.txt, sitemap.xml, …).
       source:
-        '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|txt|xml|woff2?)$).*)',
+        '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|txt|xml|pdf|woff2?)$).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },
