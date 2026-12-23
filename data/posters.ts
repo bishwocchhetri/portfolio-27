@@ -9,12 +9,12 @@ export type PosterMeta = {
 };
 
 export const posters: Record<string, PosterMeta> = {
-  'nepse-signal': {
-    slug: 'nepse-signal',
+  'nepse-portfolio': {
+    slug: 'nepse-portfolio',
     width: 1200,
     height: 1600,
     blurDataURL:
-      'data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAgCdASoQABUAPu1iqU2ppaQiMAgBMB2JZwAAhAwAAP7wJGwHwJ8jjiNWWaSBPt5Gn7ZAAAA=',
+      'data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAgCdASoQABUAPu1iqU2ppaQiMAgBMB2JZwAAifQAAP7wHsqHLo47vLQAAA==',
   },
   'jerzy-wears': {
     slug: 'jerzy-wears',

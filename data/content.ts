@@ -216,37 +216,38 @@ export const content: SiteContent = {
 
   projects: [
     {
-      slug: 'nepse-signal',
+      slug: 'nepse-portfolio',
       index: '01',
-      title: 'NEPSE Signal Checker',
-      tagline: 'Technical signals for the Nepal stock market',
+      title: 'NEPSE Portfolio Lab',
+      tagline: 'Portfolio optimisation for the Nepal stock market',
       summary:
-        'An AI-powered stock-signal platform for NEPSE with technical indicators, a FastAPI backend and live market analysis — built to make entry and exit planning systematic.',
-      year: '2025',
+        'A Streamlit app that cleans six years of NEPSE prices, builds minimum-volatility and maximum-Sharpe portfolios with shrinkage covariance, and walk-forward backtests them with real trading costs.',
+      year: '2026',
       role: 'Creator & developer',
       duration: 'Self-directed',
       status: 'Live',
-      stack: ['Python', 'FastAPI', 'Technical Indicators', 'Market Data', 'Vercel'],
-      liveUrl: 'https://nepse-signal-analyser.vercel.app/',
-      poster: '/work/nepse-signal.png',
-      accent: '#C8FF3D',
+      stack: ['Python', 'Streamlit', 'Pandas', 'SciPy', 'NEPSE Data', 'Render'],
+      liveUrl: 'https://nepse-portfolio-lab.onrender.com',
+      repoUrl: 'https://github.com/bishwocchhetri/nepse-portfolio',
+      poster: '/work/nepse-portfolio.png',
+      accent: '#5AD1FF',
       metrics: [
-        { value: 'Live', label: 'deployed on Vercel' },
-        { value: 'FastAPI', label: 'backend' },
-        { value: 'NEPSE', label: 'market focus' },
+        { value: '327', label: 'NEPSE scrips' },
+        { value: '319k', label: 'daily price rows' },
+        { value: '28', label: 'tests passing' },
       ],
       sections: [
         {
           heading: 'The problem',
-          body: 'Retail investing in Nepal often runs on tips and hearsay. Technical indicators — trend, momentum, support and resistance — exist for a reason, but reading them consistently across dozens of counters by hand is slow and emotional.',
+          body: 'NEPSE prices arrive unadjusted for bonus shares and right issues, trade on ragged calendars and include illiquid scrips. Optimising a portfolio on raw data quietly rewards stale prices and hides the real risk.',
         },
         {
           heading: 'The approach',
-          body: 'NEPSE Signal Checker runs technical-indicator logic over market data in a FastAPI backend and turns it into clear signal output on a simple web front end. Deploying it publicly means the rules can be checked against live market conditions instead of sitting in a notebook.',
+          body: 'The pipeline flags every one-day fall over 15% and matches it against dividend and right-share book-closure records, back-adjusting only confirmed events. Optimisation uses Ledoit-Wolf shrinkage covariance, long-only weights with a per-stock cap, and whole-share purchase plans with Nepali brokerage, SEBON and DP charges.',
         },
         {
           heading: 'The outcome',
-          body: 'A live, publicly accessible tool for screening NEPSE stocks and pressure-testing entry and exit ideas. It is the project that ties my two interests together: backend engineering and quantitative market analysis.',
+          body: 'A live lab with single-stock analysis, min-volatility / max-Sharpe / equal-weight comparison, an efficient frontier and walk-forward quarterly backtests that keep delisted scrips in the history. Prices refresh daily through a scheduled pipeline, and the full test suite runs on every push.',
         },
       ],
     },

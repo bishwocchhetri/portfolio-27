@@ -116,7 +116,7 @@ next.config.ts          Security headers, image config, package import optimizat
 scripts/
   generate-posters.mjs  Renders generative posters to public/work/ and data/posters.ts
 public/
-  work/                 Project poster PNGs (nepse-signal, jerzy-wears, sewa-tracker)
+  work/                 Project poster PNGs (nepse-portfolio, jerzy-wears, sewa-tracker)
 SECURITY.md             Threat model, implemented controls, pre-deploy checklist
 TESTING.md              Automated gate, manual QA matrix, contact API test table
 ```
