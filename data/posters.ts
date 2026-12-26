@@ -35,7 +35,7 @@ export const posters: Record<string, PosterMeta> = {
     width: 1200,
     height: 1600,
     blurDataURL:
-      'data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAgCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwDCgDCSYAD+8B7KiHCkec3gsZCBRjB6YAAA',
+      'data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JaQAAW/F/MR74DgAA/vDDvN4zOpTnOxOhJ0NkOi/jorPMQYMx5/B8sv7OSke24Qgs7j+aHwAAAA==',
   },
   'rag-document-qa': {
     slug: 'rag-document-qa',

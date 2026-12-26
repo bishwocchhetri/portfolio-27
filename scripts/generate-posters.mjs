@@ -153,7 +153,8 @@ const posters = [
   { slug: 'nepse-portfolio', accent: '#5AD1FF', motif: 'graph', seed: 42 },
   { slug: 'jerzy-wears', accent: '#FF6FAE', motif: 'tiles', seed: 113 },
   { slug: 'sewa-tracker', accent: '#56E0B9', motif: 'graph', seed: 57 },
-  { slug: 'progress-tracker', accent: '#7C8CFF', motif: 'rings', seed: 91 },
+  // Project accent is Oxford navy #1E3D5A; lightened here so it reads on the dark cover.
+  { slug: 'progress-tracker', accent: '#5A86B0', motif: 'rings', seed: 91 },
   { slug: 'rag-document-qa', accent: '#FFB454', motif: 'chevrons', seed: 33 },
 ];
 
